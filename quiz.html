@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History of Kashmir - Interactive Mock Test</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        .header-info {
+            text-align: center;
+            color: #4b5563;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        .question-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+            transition: transform 0.2s;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.25rem;
+            white-space: pre-wrap;
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            display: block;
+            padding: 1rem 1.25rem;
+            background-color: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-weight: 500;
+        }
+        .option:hover {
+            background-color: #f3f4f6;
+            border-color: #d1d5db;
+        }
+        .option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+        .option.wrong {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .option.disabled {
+            pointer-events: none;
+        }
+        .explanation {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            background-color: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            border-radius: 0.375rem;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .explanation.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        strong {
+            color: #111827;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>History of Kashmir - Interactive Mock Test</h1>
+    <div class="header-info" id="status">Loading questions...</div>
+    <div id="quiz-container"></div>
+
+    <!-- Raw Data Embed (This contains all your provided questions) -->
+    <script type="text/template" id="quizData">
+1. [1 Mark / -0.25] With reference to the Karkota Dynasty of Kashmir, consider the following statements:
+1. Lalitaditya Muktapida was the founder of this dynasty.
+2. Chinese traveler Xuanzang visited Kashmir during the reign of its founder.
+3. This dynasty ruled over Kashmir from the early 7th century to the mid-9th century.
+4. The dynasty reached its zenith under Lalitaditya, who extended control into Punjab and Central Asia.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 2, 3 and 4 only
+(C) 1, 2 and 4 only (D) All of the above
+Explanation: Lalitaditya Muktapida was not the founder; the dynasty was founded by Durlabhvardhana in 625 AD.
+Xuanzang visited during Durlabhvardhana's reign.
+The dynasty ruled until 855 AD, when it was replaced by the Utpala dynasty.
+Under Lalitaditya, Karkota authority was established over wide swathes of Northern India.
+
+2. [1 Mark / -0.25] With reference to Kalhana's Rajatarangini, consider the following statements:
+1. It is written in Sanskrit and contains exactly eight cantos (Tarangas).
+2. The work was completed during the reign of King Sussala of the Lohara dynasty.
+3. Kalhana used a wide variety of sources including inscriptions, land deeds, and old coins.
+4. It is widely considered the first systematically written chronicle of Indian history.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 4 only
+(C) 2 only (D) None of the above
+Explanation: Statement 2 is incorrect because Kalhana completed the Rajatarangini between 1148 and 1150 AD during the reign of King Jayasimha, Sussala's successor.
+The remaining statements are entirely correct, showcasing Kalhana's scientific approach to historic research.
+
+3. [1 Mark / -0.25] Regarding the Utpala Dynasty and its famous ruler Avantivarman, consider the following statements:
+1. Avantivarman founded the dynasty in 855 AD, ending the Karkota rule.
+2. His engineer-architect Suyya constructed extensive drainage systems to mitigate floods.
+3. Avantipora, the capital city founded by him, contains the grand Avantishwar temple.
+4. Avantivarman was a patron of Buddhism and abandoned Shaivism.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 2 and 4 only
+(C) 1 and 3 only (D) All of the above
+Explanation: Statement 4 is incorrect because Avantivarman was a devout follower of Vishnu and Shiva, although he tolerated other sects.
+The famous engineer Suyya successfully drained the marshes of the Jhelum (Vitasta), massively increasing agricultural output.
+
+4. [1 Mark / -0.25] With reference to the powerful Queen Didda of Kashmir, consider the following statements:
+1. She was the granddaughter of King Bhima Shahi of the Kabul Shahi dynasty.
+2. She initially ruled as regent for her son Abhimanyu and later as absolute sovereign ruler.
+3. She was known for her physical disability and used to be carried on a litter.
+4. She founded the Lohara dynasty of Kashmir.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 3 only
+(C) 2 and 4 only (D) 4 only
+Explanation: Statement 4 is incorrect because Queen Didda did not find the Lohara dynasty. Her nephew Sangramaraja, whom she selected as heir, founded the First Lohara dynasty.
+Didda's maternal lineage connected her directly to the grand Kabul Shahis.
+
+5. [1 Mark / -0.25] Regarding the emergence of Sultan Shams-ud-din Shah Mir, consider the following statements:
+1. He was the founder of the Shah Mir dynasty, starting Muslim rule in 1339 AD.
+2. He was originally from Swat (modern Pakistan) and entered Kashmir during Suhadeva's reign.
+3. He married Queen Kota Rani after capturing power.
+4. He assumed the title of Sultan Shams-ud-din upon ascending the throne.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) All of the above
+(C) 2 and 4 only (D) 1, 2 and 4 only
+Explanation: All four statements are correct.
+Shah Mir was a shrewd administrator who established Muslim rule in Kashmir. After Kota Rani's tragic death shortly after their marriage, Shah Mir reigned supreme as Sultan Shams-ud-din.
+
+6. [1 Mark / -0.25] With reference to the administrative reforms of Sultan Zain-ul-Abidin (Budshah), consider the following statements:
+1. He abolished the Jizya tax on non-Muslim subjects.
+2. He banned the slaughter of cows within the valley of Kashmir.
+3. He established a translation bureau to translate Sanskrit works like Rajatarangini into Persian.
+4. He introduced paper manufacturing and bookbinding techniques from Samarkand.
+Identify the CORRECT statements:
+(A) All of the above (B) 1 and 3 only
+(C) 2, 3 and 4 only (D) 1, 2 and 4 only
+Explanation: All four statements are accurate representations of Zain-ul-Abidin's (1420-1470 AD) golden reign.
+He was affectionately named 'Budshah' (The Great King) due to his secular and progressive administration.
+
+7. [1 Mark / -0.25] Regarding the Mughal Annexation of Kashmir in 1586 AD, consider the following statements:
+1. Akbar sent a powerful army under Raja Todar Mal to annex Kashmir.
+2. The ruling Chak dynasty under Yousuf Shah Chak surrendered to the Mughals.
+3. Kashmir was incorporated as a separate subah (province) of the Mughal Empire.
+4. Yousuf Shah Chak was exiled to Bihar, where he was kept in imprisonment.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 1 and 3 only
+(C) 2 and 4 only (D) All of the above
+Explanation: Statement 1 is incorrect because Akbar initially sent the invasion forces under Raja Bhagwan Das and Qasim Khan.
+Statement 3 is incorrect because Kashmir was initially made a district (Sarkar) under the Kabul province, not a separate subah immediately.
+Statements 2 and 4 are correct.
+
+8. [1 Mark / -0.25] With reference to the Afghan Rule in Kashmir (1753-1819 AD), consider the following statements:
+1. It was established following the invasion of Ahmad Shah Abdali.
+2. The rule was marked by heavy taxation, extortion, and harsh religious persecution.
+3. Abdullah Khan Ishk Aqasi was the first Afghan governor of Kashmir.
+4. Raja Sukh Jiwan Mal was an Afghan governor who declared independence from Kabul.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 2 and 4 only
+(C) 1 and 3 only (D) None of the above
+Explanation: All statements are correct. There are no incorrect statements.
+Afghan rule is remembered as a dark era in Kashmir's history due to extreme high taxes and administrative cruelty, though Sukh Jiwan Mal provided a brief period of religious harmony.
+
+9. [1 Mark / -0.25] Regarding the historic Treaty of Amritsar signed on 16th March 1846, consider the following statements:
+1. It was signed between the British East India Company and Maharaja Gulab Singh.
+2. Gulab Singh paid a sum of Rs 75 Lakh (Nanakshahee) to the British for the possession of Kashmir.
+3. This treaty made Gulab Singh the independent sovereign of Jammu and Kashmir.
+4. The treaty was a direct outcome of the First Anglo-Sikh War.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) All of the above
+(C) 2, 3 and 4 only (D) 1, 3 and 4 only
+Explanation: All statements are factually correct.
+The Treaty of Amritsar laid the foundation of the modern Princely State of Jammu and Kashmir, transferring the hilly areas east of the Indus and west of the Ravi to Gulab Singh.
+
+10. [1 Mark / -0.25] With reference to Maharaja Ranbir Singh's legal and administrative reforms, consider the following statements:
+1. He introduced the Ranbir Penal Code (RPC), which remained in force until 2019.
+2. He divided the administration into three departments: Revenue, Civil, and Military.
+3. He set up a modern silk factory (Sericulture) in Srinagar.
+4. He translated Sanskrit, Persian, and Arabic classics into Dogri and Hindi.
+Identify the CORRECT statements:
+(A) All of the above (B) 1 and 2 only
+(C) 1, 3 and 4 only (D) 2, 3 and 4 only
+Explanation: All four statements are completely accurate.
+Ranbir Singh (son of Gulab Singh) was highly progressive. He established a vast translation bureau and modernized the legal framework of Jammu and Kashmir.
+
+11. [1 Mark / -0.25] Regarding the ancient text Nilamata Purana, consider the following statements:
+1. It is the oldest available historical and mythological source on Kashmir.
+2. It credits the sage Kashyapa with draining the primeval lake Satisar to make Kashmir habitable.
+3. Kalhana explicitly rejected the Nilamata Purana as a source for his Rajatarangini.
+4. It contains details of the rituals, festivals, and sacred geography of early Kashmir.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 1, 2 and 4 only
+(C) 3 only (D) None of the above
+Explanation: Statement 3 is incorrect because Kalhana actually acknowledges and heavily relies on the Nilamata Purana as one of his primary ancient sources of Kashmiri mythology and history.
+
+12. [1 Mark / -0.25] With reference to the Fourth Buddhist Council held in Kashmir, consider the following statements:
+1. It was held under the patronage of the Kushan King Kanishka I.
+2. The council took place at a venue believed to be Kundalvana (near Harwan, Srinagar).
+3. The council was presided over by the eminent scholar Vasumitra.
+4. It led to the formal division of Buddhism into Hinayana and Mahayana sects.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 3 only (D) None of the above
+Explanation: All statements are correct. There is no incorrect statement.
+The Fourth Buddhist Council was a watershed moment in Asian history, standardizing the Mahayana scriptures and facilitating the spread of Buddhism to Central Asia and China.
+
+13. [1 Mark / -0.25] Regarding the rule of Mihirakula, the Alchon Hun ruler in Kashmir, consider the following statements:
+1. He was a devout patron of Buddhism and built several stupas in Srinagar.
+2. He is described by Kalhana as a tyrant of extreme cruelty who enjoyed mass executions.
+3. He established his capital at Srinagari (modern Pandrethan).
+4. He was defeated by King Yashodharman of Malwa before seeking refuge in Kashmir.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 4 only (D) 2, 3 and 4 only
+Explanation: Statement 1 is incorrect because Mihirakula was highly hostile to Buddhism, destroying several Buddhist monasteries.
+Statement 3 is incorrect; Ashoka founded Srinagari. Mihirakula's administrative base was not centered there.
+
+14. [1 Mark / -0.25] With reference to the Mauryan Emperor Ashoka's connection to Kashmir, consider the following statements:
+1. Ashoka founded the historic city of Srinagari, located around modern Pandrethan.
+2. He introduced Buddhism to the valley, building numerous stupas and viharas.
+3. His son Jalauka was a staunch Shiva devotee who initially opposed his father's policies.
+4. The accounts of Ashoka's rule in Kashmir are extensively covered in Buddhist text Mahavamsa.
+Identify the CORRECT statements:
+(A) All of the above (B) 1, 2 and 3 only
+(C) 1 and 2 only (D) 2 and 4 only
+Explanation: All four statements are factually correct.
+Ashoka's historical intervention in Kashmir is substantiated by Kalhana's chronicles as well as early Buddhist records.
+
+15. [1 Mark / -0.25] Regarding Jayapida Vinayaditya, a prominent ruler of the Karkota dynasty, consider the following statements:
+1. He was the grandson of Lalitaditya Muktapida.
+2. He was a great patron of learning and invited scholars like Bhatta Udbhatta to his court.
+3. He founded the city of Jayapura-Andrakotta.
+4. His reign was entirely peaceful, lacking any military conquests.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 3 only
+(C) 4 only (D) None of the above
+Explanation: Statement 4 is incorrect because Jayapida went on several military expeditions to northern India, replicating his grandfather Lalitaditya's ambitions, though with mixed long-term success.
+
+16. [1 Mark / -0.25] With reference to King Harsha (1089-1101 AD) of the Lohara dynasty, consider the following statements:
+1. He was known for his artistic brilliance, especially as a poet and singer.
+2. He appointed an officer called 'Devotpatana-nayaka' to loot and deface Hindu temples for wealth.
+3. He faced a massive rebellion from the Damaras (feudal landlords) led by brothers Uchchala and Sussala.
+4. He lived a life of austerity and fought extensively against corrupt ministers.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 3 only
+(C) 1, 2 and 3 only (D) 4 only
+Explanation: Statement 4 is incorrect because Harsha lived a lavish, highly eccentric life and fell into massive debt, which led him to plunder temples.
+His extreme taxations sparked the civil war that destroyed his reign.
+
+17. [1 Mark / -0.25] Regarding the reign of Sultan Sikandar (Butshikan), consider the following statements:
+1. He ruled Kashmir from 1389 to 1413 AD.
+2. He earned the title 'Butshikan' due to his large-scale destruction of Hindu idols and temples.
+3. Mir Sayyid Ali Hamadani visited Kashmir during his reign and influenced his policies.
+4. He imposed a heavy Jizya tax on the non-Muslim population, forcing many to flee.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 1, 2 and 4 only
+(C) 2 and 4 only (D) All of the above
+Explanation: Statement 3 is incorrect because Mir Sayyid Ali Hamadani visited Kashmir during the reign of Sultan Qutb-ud-din, Sikandar's predecessor.
+It was Hamadani's son, Mir Muhammad Hamadani, who arrived during Sikandar's reign and influenced his state policies.
+
+18. [1 Mark / -0.25] With reference to the tragic reign of Yousuf Shah Chak, consider the following statements:
+1. He was the last independent sovereign ruler of the Chak Dynasty of Kashmir.
+2. He was married to the legendary romantic poetess Habba Khatoon.
+3. He successfully repelled Akbar's initial armies using guerrilla tactics in the hills.
+4. He died in captivity in Bihar, and his grave is located in Biswak, Patna.
+Identify the CORRECT statements:
+(A) All of the above (B) 1, 2 and 3 only
+(C) 2 and 4 only (D) 1, 3 and 4 only
+Explanation: All four statements are correct.
+Yousuf Shah Chak was imprisoned by Akbar through deceit after being invited to negotiations, separating him permanently from his love, Habba Khatoon.
+
+19. [1 Mark / -0.25] Regarding the **Sikh Conquest of Kashmir** in 1819 AD, consider the following statements:
+1. The conquest was led by Maharaja Ranjit Singh's army under the command of Hari Singh Nalwa.
+2. The decisive battle took place at Shopian, where the last Afghan governor was defeated.
+3. Birbal Dhar played a crucial role by inviting Ranjit Singh to invade Kashmir.
+4. Following the conquest, Kashmir became a part of the Lahore Durbar.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 1, 2 and 4 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 1 is incorrect because the Sikh army in the 1819 conquest of Kashmir was formally commanded by Misr Diwan Chand, although Hari Singh Nalwa and Akali Phula Singh played pivotal frontline roles.
+
+20. [1 Mark / -0.25] With reference to the military campaigns of **General Zorawar Singh**, consider the following statements:
+1. He was the legendary military commander of Maharaja Gulab Singh.
+2. He led successful military expeditions into Ladakh, Baltistan, and Western Tibet.
+3. He was killed during the Battle of Toyo against Tibetan-Chinese forces in 1841.
+4. His military campaigns were directly supervised and funded by the British empire.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 2 and 3 only
+(C) 1 and 3 only (D) 4 only
+Explanation: Statement 4 is incorrect because the British were highly suspicious and concerned about Zorawar Singh's trans-Himalayan conquests and did not fund or supervise his campaigns.
+
+21. [1 Mark / -0.25] Regarding the administrative tenure of **Maharaja Pratap Singh** (1885-1925 AD), consider the following statements:
+1. The Jhelum Valley Cart Road, linking Kohala to Baramulla, was completed during his reign.
+2. He officially abolished the practice of Begaar (forced labor) in Kashmir.
+3. The famous Sri Pratap College (SP College) was established under his patronage.
+4. He was temporarily stripped of his administrative powers by the British Resident.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) All of the above
+(C) 1, 3 and 4 only (D) 2 and 4 only
+Explanation: All four statements are accurate.
+Pratap Singh's reign saw modernization of communication, roads, and infrastructure, despite the heavy-handed interference of the British residency in early years.
+
+22. [1 Mark / -0.25] With reference to the events leading to the **Treaty of Lahore (1846)**, consider the following statements:
+1. It was signed after the defeat of the Sikh army in the Battle of Sobraon.
+2. The Sikh Durbar ceded the territories between the Beas and Indus rivers as war indemnity.
+3. Maharaja Gulab Singh acted as the chief mediator between the Sikhs and the British.
+4. The treaty directly transferred the Kashmir valley to Gulab Singh immediately.
+Identify the INCORRECT statement(s):
+(A) 4 only (B) 1 and 3 only
+(C) 2 and 4 only (D) 3 only
+Explanation: Statement 4 is incorrect because the Treaty of Lahore did not transfer Kashmir to Gulab Singh directly; it was ceded to the British. It was the subsequent *Treaty of Amritsar* (signed a week later) that officially transferred Kashmir to Gulab Singh.
+
+23. [1 Mark / -0.25] Regarding **Kashmir's historic Silk Route connectivity**, consider the following statements:
+1. The city of Srinagar served as a major transit hub for caravans heading towards Central Asia.
+2. The Ladakh-Yarkand route was heavily used for trading pashmina wool, silk, and spices.
+3. The ancient route passed through high-altitude passes like the Karakoram Pass.
+4. The trade route ceased to operate completely after the 4th Buddhist Council.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the Silk Route trade reached its zenith long after the 4th Council and operated well into the 20th century before being closed due to geopolitical shifts.
+
+24. [1 Mark / -0.25] With reference to the **Sufi Rishi Movement** of Kashmir, consider the following statements:
+1. It was pioneered by Sheikh Nur-ud-din Wali, also known as Nund Rishi.
+2. The movement was characterized by asceticism, pacifism, and deep spiritual synchronization with local Hindu traditions.
+3. The Rishis actively promoted the Persian language over Kashmiri to spread Islamic teachings.
+4. Lalleshwari (Lal Ded) heavily influenced the spiritual worldview of Nund Rishi.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 2 and 4 only
+(C) 1, 2 and 4 only (D) 3 only
+Explanation: Statement 3 is incorrect because the Rishi movement preferred local Kashmiri verse (shruks) over Persian or Arabic to make teachings accessible to common people.
+
+25. [1 Mark / -0.25] Regarding the **Chak Dynasty's military confrontation** with the Mughals, consider the following statements:
+1. The Chaks ruled Kashmir as an independent sultanate from 1561 to 1586 AD.
+2. They were highly skilled in mountain warfare and successfully defeated Akbar's armies multiple times.
+3. The Battle of Hastivanj was a decisive conflict where Chaks defeated the Mughal forces under Mirza Shahrukh.
+4. Internal dissent and betrayal eventually led to the fall of the Chak rule.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 1, 2 and 4 only
+(C) 3 and 4 only (D) All of the above
+Explanation: Statement 3 is incorrect because the Battle of Hastivanj (Hasti-Vanj) was won by the Mughal army (led by Qasim Khan), which cleared the route to Srinagar and brought down the Chak defense.
+
+26. [1 Mark / -0.25] With reference to **Parihaspora**, the ancient city built by King Lalitaditya, consider the following statements:
+1. It was designed to serve as the grand capital of the Karkota empire.
+2. The city was built near the confluence of the Vitasta (Jhelum) and Sindhu rivers.
+3. It contained monumental Buddhist stupas, viharas, and massive Vishnu temples.
+4. The city was completely destroyed during a massive earthquake in the 13th century.
+Identify the INCORRECT statement(s):
+(A) 4 only (B) 2 and 4 only
+(C) 1 and 3 only (D) 3 only
+Explanation: Statement 4 is incorrect because Parihaspora was largely ruined during the reign of King Harsha and later dismantled by Sultan Sikandar Butshikan to build religious structures elsewhere.
+
+27. [1 Mark / -0.25] Regarding the **Damaras** in medieval Kashmiri history, consider the following statements:
+1. They were powerful feudal landowners who maintained private armies.
+2. They frequently challenged the authority of Kashmiri kings and controlled the succession process.
+3. Queen Didda and King Harsha both fought major campaigns to suppress them.
+4. They were successfully exterminated during the Karkota period.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the Damaras survived and became increasingly powerful during the Lohara dynasty (11th-12th Century) long after the fall of the Karkota dynasty.
+
+28. [1 Mark / -0.25] With reference to **Queen Sugandha's rule** (904-906 AD), consider the following statements:
+1. She belonged to the Utpala dynasty and was the widow of King Sankaravarman.
+2. She ruled as a sovereign monarch with the active support of the Ekangas (royal guards).
+3. She was deposed by the Tantrins, a powerful military faction in Kashmir.
+4. She succeeded Queen Didda chronologically as the second female sovereign of Kashmir.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 2 and 3 only
+(C) 1, 2 and 3 only (D) 4 only
+Explanation: Statement 4 is incorrect because Queen Sugandha (904-906 AD) chronologically preceded Queen Didda (980-1003 AD) as a female ruler in Kashmir.
+
+29. [1 Mark / -0.25] Regarding the religious iconoclasm of **King Harsha of Kashmir**, consider the following statements:
+1. He was nicknamed 'The Nero of Kashmir' due to his cruelty.
+2. His destruction of temples was driven entirely by religious fanaticism and zeal.
+3. He spared only the Martand temple and the Buddha statue in Srinagar.
+4. He melted down gold and silver idols to replenish the royal treasury.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 1, 3 and 4 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 2 is incorrect because Kalhana clarifies that Harsha's plundering of temples was driven by financial desperation and administrative bankruptcy rather than religious fervor.
+
+30. [1 Mark / -0.25] With reference to the **Gonanda Dynasty**, consider the following statements:
+1. Gonanda I is mentioned as a contemporary of the Pandavas in the Mahabharata.
+2. The dynasty is the starting point of Kalhana's chronicle in Rajatarangini.
+3. King Damodara I of this dynasty was slain by Lord Krishna.
+4. The dynasty represents a purely historical and fully documented era of Kashmir.
+Identify the INCORRECT statement(s):
+(A) 4 only (B) 1 and 3 only
+(C) 2 and 4 only (D) 3 only
+Explanation: Statement 4 is incorrect because the early Gonandiya dynasty is highly legendary and lacks independent epigraphical or archaeological validation.
+
+31. [1 Mark / -0.25] Regarding **Xuanzang's stay in Kashmir** (631-633 AD), consider the following statements:
+1. He stayed for two years studying Buddhist scriptures under local master scholars.
+2. He noted that the kingdom of Kashmir had multiple Buddhist monasteries.
+3. He was warmly welcomed by the reigning king, Durlabhvardhana of the Karkota dynasty.
+4. He remarked that Sanskrit was exclusively used by the common masses for daily trade.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 2, 3 and 4 only
+(C) 1 and 3 only (D) All of the above
+Explanation: Statement 4 is incorrect because Xuanzang noted that while Sanskrit was the language of the elite, the Buddhist texts, and administration, the common masses used a local Prakrit dialect.
+
+32. [1 Mark / -0.25] With reference to **Al-Biruni's observations on Kashmir** in Kitab-ul-Hind, consider the following statements:
+1. He was able to visit Kashmir freely and conducted geographic surveys of Srinagar.
+2. He noted that Kashmiris were highly secretive and paranoid about foreign entry.
+3. He described the Jhelum river as 'Veyat' in his geographical records.
+4. He mentioned that the pedestrian passes into Kashmir were heavily fortified.
+Identify the INCORRECT statement(s):
+(A) 2 and 4 only (B) 1 and 3 only
+(C) 1 only (D) 3 only
+Explanation: Statement 1 is incorrect because Al-Biruni was refused entry into the Kashmir Valley due to the strict, isolationist policies of the Lohara kings, though he gathered accurate accounts from scholars at the border.
+
+33. [1 Mark / -0.25] Regarding the conquests of **Sultan Shihab-ud-din** (1354-1373 AD), consider the following statements:
+1. He is known as the 'Lalitaditya of Medieval Kashmir' due to his extensive military conquests.
+2. He established the town of Shihab-ud-dinpora (modern Shadipora).
+3. He led successful military expeditions into Ladakh, Baltistan, and Kishtwar.
+4. He converted the entire population of Kashmir to Islam by force.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Shihab-ud-din was highly tolerant of his Hindu subjects, keeping many of them in key administrative positions, and did not employ forced mass conversion.
+
+34. [1 Mark / -0.25] With reference to the **reign of Sultan Qutb-ud-din** (1373-1389 AD), consider the following statements:
+1. The great Sufi saint Mir Sayyid Ali Hamadani arrived in Kashmir during his reign.
+2. He founded the town of Qutb-ud-dinpora in Srinagar.
+3. He adopted strict, orthodox theological policies and banned local Hindu festivals.
+4. He was the younger brother and successor of Sultan Shihab-ud-din.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 1, 2 and 4 only
+Explanation: Statement 3 is incorrect because Qutb-ud-din did not ban local Hindu festivals; in fact, he attended Hindu religious rituals and followed some local customs, which Mir Sayyid Ali Hamadani advised him to reform.
+
+35. [1 Mark / -0.25] Regarding the **economic initiatives of Zain-ul-Abidin**, consider the following statements:
+1. He invited skilled artisans from Central Asia, Persia, and Samarkand.
+2. He constructed several major irrigation canals, including the Zaingir canal.
+3. He introduced the system of copper coinage to replace cowrie shells entirely.
+4. He promoted shawl weaving (Kani Shawl) and silk manufacturing as state-sponsored industries.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 2, 3 and 4 only
+(C) All of the above (D) 1, 2 and 4 only
+Explanation: All four statements are correct. Zain-ul-Abidin completely revitalized the Kashmiri economy by utilizing advanced irrigation canals and introducing foreign artistic skills like paper-making and wood-carving.
+
+36. [1 Mark / -0.25] With reference to the **Mughal Gardens** built in Kashmir, consider the following statements:
+1. Shalimar Bagh was commissioned by Emperor Jahangir for his wife Nur Jahan in 1619.
+2. Nishat Bagh was built by Asif Khan, the brother of Empress Nur Jahan, in 1633.
+3. Chashma Shahi was commissioned by Emperor Shah Jahan in 1632.
+4. Akbar built the Pari Mahal as his personal summer retreat.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 3 and 4 only (D) 4 only
+Explanation: Statement 4 is incorrect because Pari Mahal (The Palace of Fairies) was built by Dara Shikoh, the eldest son of Shah Jahan, as a school of astrology and astronomy.
+
+37. [1 Mark / -0.25] Regarding the **establishment of Afghan Rule** in Kashmir, consider the following statements:
+1. The Afghan forces invaded Kashmir in 1753 under the leadership of Abdullah Khan Ishk Aqasi.
+2. Kashmir remained a part of the Durrani Empire from 1753 to 1819.
+3. This period was marked by the complete breakdown of trade and the collapse of the Shawl industry.
+4. The Afghans ruled through appointed military governors (Subahdars).
+Identify the CORRECT statements:
+(A) 1, 2 and 4 only (B) All of the above
+(C) 2 and 4 only (D) 1, 3 and 4 only
+Explanation: All four statements are correct. The Afghan period was highly oppressive, resulting in high emigration of Kashmiri weavers and merchants to British India due to exorbitant taxation.
+
+38. [1 Mark / -0.25] With reference to the governorship of **Raja Sukh Jiwan Mal** (1754-1762 AD), consider the following statements:
+1. He was a Hindu governor who declared independence from the Kabul Shahs.
+2. He patronized local literature, and his court included eminent Muslim and Hindu poets.
+3. He was eventually defeated and executed by the forces of Ahmad Shah Abdali.
+4. He built the Amira Kadal bridge to connect Srinagar's two banks.
+Identify the INCORRECT statement(s):
+(A) 4 only (B) 1 and 3 only
+(C) 2 and 4 only (D) None of the above
+Explanation: Statement 4 is incorrect because the Amira Kadal bridge was built by Afghan governor Amir Khan Sher Jawan in 1774, long after Sukh Jiwan Mal's execution.
+
+39. [1 Mark / -0.25] Regarding the administration of **Sikh Governors in Kashmir** (1819-1846 AD), consider the following statements:
+1. Dewan Moti Ram was the first Sikh governor appointed by Ranjit Singh.
+2. Hari Singh Nalwa served as governor and introduced the famous 'Hari Singhee' rupee.
+3. The Sikh governors strictly banned cow slaughter and closed the Jamia Masjid in Srinagar.
+4. The governors successfully prevented all famines during this period.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 3 only (D) All of the above
+Explanation: Statement 4 is incorrect because Kashmir suffered a devastating famine in 1833 during Sikh rule (reign of Governor Sher Singh), which wiped out a significant chunk of the population.
+
+40. [1 Mark / -0.25] With reference to **Dogra Land Revenue administration**, consider the following statements:
+1. The state claimed ownership of all cultivated land as state property (Khalsa).
+2. The land revenue was collected in kind, often using forceful military squads.
+3. Under the Begaar system, peasants were forced to carry military supplies to Gilgit without payment.
+4. The land settlement department was modernized under Sir Walter Lawrence.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 3 only (D) None of the above
+Explanation: All four statements are correct. The land tenure system was extremely exploitative until Sir Walter Lawrence carried out the Land Assessment and Settlement reforms in the late 19th century.
+
+41. [1 Mark / -0.25] Regarding the strategic **Lease of Gilgit in 1935**, consider the following statements:
+1. The lease was signed between Maharaja Hari Singh and the British Crown.
+2. Gilgit was leased to the British for a period of exactly 60 years.
+3. The British sought the lease to guard against possible Soviet expansion toward India.
+4. The lease was terminated by the British just before the independence of India in 1947.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) All of the above
+(C) 2, 3 and 4 only (D) 1, 2 and 4 only
+Explanation: All statements are correct. The British rented the Gilgit Wazarat to establish the Gilgit Agency and the Gilgit Scouts, returning control to Maharaja Hari Singh in August 1947.
+
+42. [1 Mark / -0.25] With reference to the **Reading Room Party** (1930) of Srinagar, consider the following statements:
+1. It was founded by educated Kashmiri Muslim youths, including Sheikh Abdullah.
+2. The group's primary objective was to discuss grievances and represent Muslim interests in state jobs.
+3. It was actively supported by Maharaja Hari Singh to counter the British Residents.
+4. It served as the precursor to the Jammu & Kashmir Muslim Conference.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 4 only
+Explanation: Statement 3 is incorrect. The Reading Room Party was highly critical of Maharaja Hari Singh's administration and operated in secret initially to avoid state prosecution.
+
+43. [1 Mark / -0.25] Regarding the **Glancy Commission** appointed in 1931, consider the following statements:
+1. It was appointed by Maharaja Hari Singh following the major uprising of 13th July 1931.
+2. It was presided over by Bertrand Glancy, a British political officer.
+3. The commission recommended giving representation to Muslims in state services.
+4. The commission completely rejected the demand for restoring religious properties.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the Glancy Commission recommended the restoration of historical mosques and religious properties (like Pather Masjid) back to the Muslim community.
+
+44. [1 Mark / -0.25] With reference to the transformation of **Muslim Conference to National Conference** in 1939, consider the following statements:
+1. The change occurred to secularize the movement and include non-Muslims.
+2. Sheikh Mohammad Abdullah championed this political transformation.
+3. The National Conference adopted the 'Naya Kashmir' manifesto in 1944.
+4. Chaudhry Ghulam Abbas supported the change and stayed as its vice-president forever.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 3 only
+(C) 2 and 4 only (D) 4 only
+Explanation: Statement 4 is incorrect because Chaudhry Ghulam Abbas opposed the secular shift, broke away from Sheikh Abdullah, and revived the Muslim Conference in 1941 to support the Pakistan movement.
+
+45. [1 Mark / -0.25] Regarding the historic **Quit Kashmir Movement of 1946**, consider the following statements:
+1. It was launched by Sheikh Mohammad Abdullah against the Dogra Maharaja Hari Singh.
+2. The movement demanded the absolute abrogation of the Treaty of Amritsar (1846).
+3. The Indian National Congress fully supported the movement, and Jawaharlal Nehru tried to enter Kashmir.
+4. The Muslim League supported the movement and demanded immediate annexation to Pakistan.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Muhammad Ali Jinnah and the Muslim League strongly criticized the 'Quit Kashmir' movement, calling it an agitation of a few lawless elements.
+
+46. [1 Mark / -0.25] With reference to the **Poonch Rebellion of 1947**, consider the following statements:
+1. It was sparked by heavy taxations imposed by Maharaja Hari Singh on the Poonch peasantry.
+2. The rebels were mostly demobilized World War II soldiers from the British Indian Army.
+3. The rebellion was completely crushed by the Dogra forces by June 1947.
+4. It served as a critical precursor to the tribal invasion in October 1947.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 4 only
+Explanation: Statement 3 is incorrect because the rebellion was not crushed; rather, the rebels successfully liberated parts of Poonch and established a parallel government (Azad Kashmir) in October 1947.
+
+47. [1 Mark / -0.25] Regarding the post-independence land reforms under the **Big Landed Estates Abolition Act (1950)**, consider the following statements:
+1. It was enacted during the Prime Ministership of Sheikh Mohammad Abdullah.
+2. It fixed the maximum ceiling of land ownership at 182 kanals (approx 22.75 acres).
+3. Surplus land was distributed to landless peasants without paying any compensation to landlords.
+4. The reforms were widely appreciated by the Dogra landlords of Jammu.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 2 and 3 only
+(C) 1, 2 and 3 only (D) All of the above
+Explanation: Statement 4 is incorrect because the landlords, especially in the Jammu region, strongly opposed the reforms as their lands were seized without any cash compensation.
+
+48. [1 Mark / -0.25] With reference to the **Delhi Agreement of 1952**, consider the following statements:
+1. It was signed between Prime Minister Jawaharlal Nehru and Sheikh Mohammad Abdullah.
+2. It allowed Jammu and Kashmir to have its own State Flag alongside the Union Flag.
+3. The head of state of J&K was designated as Sadr-i-Riyasat.
+4. It placed J&K completely under the financial jurisdiction of the Supreme Court of India.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 3 only
+(C) 2 and 4 only (D) 4 only
+Explanation: Statement 4 is incorrect because the Delhi Agreement delayed the full jurisdiction of the Supreme Court and financial integration, which became a source of political debate.
+
+49. [1 Mark / -0.25] Regarding the signing of the **Instrument of Accession (1947)**, consider the following statements:
+1. It was signed by Maharaja Hari Singh on 26th October 1947.
+2. It ceded power over Defence, External Affairs, and Communications to India.
+3. V.P. Menon played a critical role in flying to Jammu to get the Maharaja's signature.
+4. The accession was immediately accepted unconditionally by Governor-General Lord Mountbatten.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Lord Mountbatten accepted the accession with a conditional rider stating that once law and order was restored, the question of state's accession would be settled by a reference to the people (plebiscite).
+
+50. [1 Mark / -0.25] With reference to the **Constituent Assembly of Jammu & Kashmir**, consider the following statements:
+1. The first elections to the assembly were held in 1951, where the National Conference won all 75 seats.
+2. The assembly was convened to draft the constitution of Jammu & Kashmir.
+3. It officially ratified the accession of Jammu & Kashmir to India in 1954.
+4. It declared the Dogra dynasty's hereditary rule to be permanently abolished.
+Identify the CORRECT statements:
+(A) All of the above (B) 1 and 2 only
+(C) 2, 3 and 4 only (D) 1, 3 and 4 only
+Explanation: All four statements are correct. The Constituent Assembly abolished hereditary monarchy, made J&K a republic within India with a Sadr-i-Riyasat as head, and drafted the state constitution.
+
+51. [1 Mark / -0.25] Regarding the **Constitution of Jammu and Kashmir (1956)**, consider the following statements:
+1. It declared J&K to be an integral part of the Union of India.
+2. It was formally adopted on 17th November 1956.
+3. It came into full force on 26th January 1957.
+4. It established a unicameral legislature for the state.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 2 and 3 only
+(C) 1, 2 and 3 only (D) All of the above
+Explanation: Statement 4 is incorrect because the 1956 Constitution of J&K established a bicameral legislature, consisting of the Legislative Assembly (Lower House) and the Legislative Council (Upper House).
+
+52. [1 Mark / -0.25] With reference to the **arrest of Sheikh Abdullah on 9th August 1953**, consider the following statements:
+1. He was dismissed from the Prime Ministership by Sadr-i-Riyasat Karan Singh.
+2. He was replaced by Bakshi Ghulam Mohammad as the Prime Minister of J&K.
+3. The event is politically known as the '1953 Coup'.
+4. He was arrested on charges of conspiring with foreign powers for Kashmir's independence.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 3 only
+(C) 2 and 4 only (D) None of the above
+Explanation: All four statements are correct. The dramatic arrest of Sheikh Abdullah in Gulmarg shifted J&K's internal politics into a long era of consolidation under Bakshi Ghulam Mohammad.
+
+53. [1 Mark / -0.25] Regarding the **foreign relations of Karkota Empire** with China, consider the following statements:
+1. King Lalitaditya sent an embassy to the court of Tang Emperor Xuanzong in 736 AD.
+2. The Chinese chronicles refer to Lalitaditya as 'Mu-to-pi'.
+3. Lalitaditya sought Chinese help to block Tibetan incursions into northern India.
+4. The Karkotas paid a yearly tribute to Tang emperors in exchange for security.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the Karkotas did not pay any tribute; rather, it was a diplomatic alliance of equals targeted against Tibetan empire expansion in Central Asia.
+
+54. [1 Mark / -0.25] With reference to the **spread of Buddhism in Kashmir**, consider the following statements:
+1. Majjhantika was the Buddhist missionary sent by Ashoka to preach in Kashmir.
+2. Kashmir served as a major center for Sarvastivada school of Buddhism.
+3. Scholars like Kumarajiva studied in Kashmir before translating texts in China.
+4. Buddhism completely disappeared from Kashmir by the 8th century AD.
+Identify the INCORRECT statement(s):
+(A) 4 only (B) 1 and 3 only
+(C) 2 and 4 only (D) 3 only
+Explanation: Statement 4 is incorrect because Buddhism survived alongside Shaivism in Kashmir well into the 14th century, as recorded by Jonaraja and Marco Polo.
+
+55. [1 Mark / -0.25] Regarding **Kashmir Shaivism (Trika system)**, consider the following statements:
+1. Vasugupta is credited with discovering the Shiva Sutras, founding the system.
+2. It is a monistic philosophy that considers the universe as identical with Shiva.
+3. Abhinavagupta compiled the monumental work Tantraloka, summarizing Trika teachings.
+4. It completely rejected the concept of free will (Svatantrya).
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Kashmir Shaivism is based heavily on the concept of Svatantrya (absolute free will and sovereignty of consciousness).
+
+56. [1 Mark / -0.25] With reference to **Jonaraja's Rajatarangini**, consider the following statements:
+1. It is the first continuation of Kalhana's chronicle.
+2. It covers the history of Kashmir from the end of Jayasimha's reign to early Sultanate era.
+3. Jonaraja was commissioned by Sultan Zain-ul-Abidin to write this chronicle.
+4. It was written in Persian language using Kashmiri script.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 3 only
+(C) 2 and 4 only (D) 4 only
+Explanation: Statement 4 is incorrect because Jonaraja wrote his Rajatarangini in Sanskrit, following Kalhana's classical style.
+
+57. [1 Mark / -0.25] Regarding **Srivara's Dvitiya Rajatarangini** (also called Jaina-Rajatarangini), consider the following statements:
+1. Srivara was a pupil of Jonaraja who continued the chronicle after his master's death.
+2. It covers the golden reign of Sultan Zain-ul-Abidin and his successors.
+3. It is a primary source for understanding the cultural amalgamation of Persian and Sanskrit traditions.
+4. He explicitly criticized the religious reforms of Zain-ul-Abidin.
+Identify the CORRECT statements:
+(A) 1, 2 and 3 only (B) 2 and 4 only
+(C) 1 and 3 only (D) All of the above
+Explanation: Statement 4 is incorrect because Srivara highly praised Sultan Zain-ul-Abidin, viewing him as a divine incarnation who brought peace and cultural synthesis to the region.
+
+58. [1 Mark / -0.25] With reference to the **final chronicles of the Rajatarangini series**, consider the following statements:
+1. Prajyabhatta and Suka compiled the third and fourth continuations.
+2. Their works cover the decline of the Sultanate and the Mughal conquest of Kashmir.
+3. These chronicles were written under the direct supervision of Akbar.
+4. The language used in these late chronicles remained Sanskrit.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 4 only
+Explanation: Statement 3 is incorrect because these works were independent efforts by Kashmiri Brahmin scholars to document the chaotic political transitions, not supervised by Akbar.
+
+59. [1 Mark / -0.25] Regarding the brief rule of **Mirza Haidar Dughlat** in Kashmir, consider the following statements:
+1. He was a cousin of the Mughal Emperor Babur.
+2. He conquered Kashmir in 1540 on behalf of Emperor Humayun but ruled independently.
+3. He authored the famous Central Asian history text Tarikh-i-Rashidi.
+4. His reign was marked by perfect religious harmony and support for Shia Sufis.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Mirza Haidar Dughlat's later years were marked by severe persecution of Shias and followers of the Nurbakhshiya Sufi order, leading to a local rebellion against him.
+
+60. [1 Mark / -0.25] With reference to the iconic poetess **Habba Khatoon**, consider the following statements:
+1. She is known as the 'Nightingale of Kashmir' (Zoon).
+2. She introduced the 'Lol' lyric style to Kashmiri poetry.
+3. She was the daughter of a peasant from Pampore.
+4. She became the queen of Sultan Sikandar Butshikan.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 3 only
+(C) 2 and 4 only (D) 4 only
+Explanation: Statement 4 is incorrect because Habba Khatoon was the queen of Yusuf Shah Chak, the last independent ruler of the Chak dynasty, not Sikandar Butshikan.
+
+61. [1 Mark / -0.25] Regarding **Akbar's visits and constructions** in Kashmir, consider the following statements:
+1. Akbar visited Kashmir three times during his reign.
+2. He built the massive stone wall (Kala Kot) around the Hari Parbat hill.
+3. He founded the city of Nagar Nagar near Hari Parbat to settle Mughal troops.
+4. He abolished all local transit taxes to ease trade in the valley.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) All of the above
+(C) 2, 3 and 4 only (D) 1, 2 and 4 only
+Explanation: All four statements are correct. Akbar built the massive outer wall of Hari Parbat and founded Nagar Nagar to generate local employment and station his administrators securely.
+
+62. [1 Mark / -0.25] With reference to **Emperor Jahangir's obsession with Kashmir**, consider the following statements:
+1. He visited Kashmir multiple times and famously exclaimed 'If there is a heaven on earth, it is this, it is this'.
+2. He died in Srinagar in 1627 AD.
+3. He took a keen interest in local flora and fauna, documenting them in Tuzuk-i-Jahangiri.
+4. He built the beautiful octagonal stone basin around the Verinag spring.
+Identify the INCORRECT statement(s):
+(A) 2 only (B) 1 and 3 only
+(C) 2 and 4 only (D) 3 only
+Explanation: Statement 2 is incorrect because Jahangir did not die in Srinagar. He died at Chingas Sarai near Rajouri while returning to Lahore from Kashmir.
+
+63. [1 Mark / -0.25] Regarding the structural projects of **Emperor Shah Jahan** in Kashmir, consider the following statements:
+1. He built the Chashma Shahi garden around a natural spring.
+2. He commissioned the black pavilion in the Shalimar Garden.
+3. He constructed the Pari Mahal as an astronomical school.
+4. He banned the use of local Kashmiri artisans in construction projects.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Shah Jahan actively patronized and blended Mughal architectural forms with Kashmiri craftsmanship.
+
+64. [1 Mark / -0.25] With reference to the travelogues of **Francois Bernier** (1664), consider the following statements:
+1. He was a French physician who accompanied Aurangzeb to Kashmir.
+2. He described the immense quality of Kashmiri shawls and their export value.
+3. He noted that the common people suffered from heavy taxation under the Mughal governors.
+4. He described Srinagar as the 'Venice of the East'.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 3 only (D) None of the above
+Explanation: All statements are correct. Bernier's writings provide an invaluable Western primary source detailing 17th-century Kashmir's geography, economy, and society.
+
+65. [1 Mark / -0.25] Regarding **Sufi Saint Mir Sayyid Ali Hamadani**, consider the following statements:
+1. He is popularly known as Shah-e-Hamadan and Ameer-e-Kabir.
+2. He belonged to the Kubrawiya Sufi order.
+3. He came to Kashmir along with 700 followers, who introduced local industries like shawl weaving.
+4. He established the Khanqah-e-Moula on the banks of Jhelum.
+Identify the CORRECT statements:
+(A) 1 and 3 only (B) All of the above
+(C) 2, 3 and 4 only (D) 1, 2 and 4 only
+Explanation: All statements are correct. Hamadani's arrival was not just religious but a massive economic turning point that introduced crucial Central Asian handicrafts to the Valley.
+
+66. [1 Mark / -0.25] With reference to the role of **Birbal Dhar** in ending Afghan rule, consider the following statements:
+1. He was a Kashmiri Pandit revenue collector under Afghan Governor Azim Khan.
+2. He secretly fled to Lahore to invite Maharaja Ranjit Singh to conquer Kashmir.
+3. His wife was arrested and tortured by the Afghan rulers in revenge.
+4. He was appointed as the sovereign ruler of Kashmir by Ranjit Singh.
+Identify the INCORRECT statement(s):
+(A) 4 only (B) 1 and 3 only
+(C) 2 and 4 only (D) 3 only
+Explanation: Statement 4 is incorrect. Birbal Dhar was appointed as a high-ranking revenue advisor, while Dewan Moti Ram was made the governor of Kashmir by Ranjit Singh.
+
+67. [1 Mark / -0.25] Regarding the **Battle of Shopian** (1819 AD), consider the following statements:
+1. It took place between the Sikh forces and the Afghan army under Jabbar Khan.
+2. It officially marked the termination of 67 years of Afghan rule in Kashmir.
+3. The Sikh forces were commanded by Akali Phula Singh.
+4. The Afghans successfully held back the Sikh invasion, forcing a retreat.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the Afghan forces were utterly routed at Shopian, enabling the Sikh army to enter Srinagar unopposed.
+
+68. [1 Mark / -0.25] With reference to the conquest of **Baltistan and Ladakh** under the Jammu Raj, consider the following statements:
+1. Ladakh was annexed by the Dogra forces in 1834 after defeating the Namgyal dynasty.
+2. Baltistan was conquered in 1840 under the leadership of Zorawar Singh.
+3. These campaigns were conducted using modern British artillery units.
+4. The campaigns extended the boundaries of Jammu state up to the Pamir plateau.
+Identify the INCORRECT statement(s):
+(A) 1 and 2 only (B) 2 and 4 only
+(C) 3 only (D) 4 only
+Explanation: Statement 3 is incorrect because Zorawar Singh used indigenous mountain-warfare tactics and locally manufactured gunpowder/infantry units from Jammu, without British arms.
+
+69. [1 Mark / -0.25] Regarding the structural and technological progress under **Maharaja Ranbir Singh**, consider the following statements:
+1. The first telegraph line between Jammu and Srinagar was laid during his reign.
+2. He invited British engineers to map the mountainous roads for carriage carts.
+3. He founded the Ranbir Penal Code to integrate the state's legal framework.
+4. He prohibited the study of Western languages in the state.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Ranbir Singh actively supported modern translations and English education to bridge the gap with British India.
+
+70. [1 Mark / -0.25] With reference to the **opening of Jhelum Valley Road** (1890), consider the following statements:
+1. It connected Rawalpindi with Srinagar via Murree and Kohala.
+2. It was hailed as one of the finest mountain roads in the world at the time.
+3. It was constructed primarily to facilitate the movement of British troops during the Gilgit crisis.
+4. It led to a massive increase in the import of Western goods into the valley.
+Identify the INCORRECT statement(s):
+(A) None of the above (B) 1 and 3 only
+(C) 2 and 4 only (D) 3 only
+Explanation: All four statements are correct. There is no incorrect statement. The Jhelum Valley road revolutionized transport, ending Kashmir's geographical isolation.
+
+71. [1 Mark / -0.25] Regarding the **Banihal Cart Road (B.C. Road)**, consider the following statements:
+1. It was completed in 1915 during the reign of Maharaja Pratap Singh.
+2. It connected Jammu with Srinagar across the Pir Panjal range.
+3. It was initially reserved exclusively for the use of the Maharaja and high British officers.
+4. It allowed year-round, uninterrupted road traffic from Jammu to Srinagar.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the Banihal Cart Road was frequently blocked by heavy winter snows and did not allow year-round traffic until modern tunnels were bored.
+
+72. [1 Mark / -0.25] With reference to the **State Subject Definitions** of 1927, consider the following statements:
+1. They were issued through a royal decree by Maharaja Hari Singh.
+2. They divided state residents into four distinct classes of 'State Subjects'.
+3. They strictly prohibited non-state subjects from buying land and securing state jobs.
+4. The law was demanded by the local Pandit and Dogra elites to prevent Punjabi migration.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 3 only (D) None of the above
+Explanation: All four statements are accurate. The 1927 State Subject notification served as the absolute basis of Article 35A of the Indian Constitution decades later.
+
+73. [1 Mark / -0.25] Regarding the tragic events of **13th July 1931** in Srinagar, consider the following statements:
+1. The protest was triggered by the trial of Abdul Qadeer, who was charged with sedition.
+2. The Dogra state police opened fire on the crowd outside the Central Jail, killing over 20 people.
+3. The event is annually commemorated as 'Martyrs' Day' in Kashmir's history.
+4. It led to the immediate abdication of Maharaja Hari Singh.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because Hari Singh did not abdicate; he set up the Glancy commission to look into the grievances while retaining his sovereign power.
+
+74. [1 Mark / -0.25] With reference to the **Standstill Agreement of 1947**, consider the following statements:
+1. It was offered by Maharaja Hari Singh to both India and Pakistan in August 1947.
+2. Pakistan accepted the Standstill Agreement and took over the postal services of J&K.
+3. India accepted the Standstill Agreement immediately without asking for clarifications.
+4. The agreement aimed to maintain status quo while the Maharaja decided on accession.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 4 only
+Explanation: Statement 3 is incorrect because India did not sign the Standstill Agreement immediately; instead, India requested the Maharaja to send a representative to Delhi for discussions.
+
+75. [1 Mark / -0.25] Regarding the **customary laws and social reforms** in the Princely State of J&K, consider the following statements:
+1. Maharaja Hari Singh passed the Infant Marriage Prevention Act to ban child marriage.
+2. He opened all state-run temples to Dalits (Harijans) despite orthodox opposition.
+3. He made primary education compulsory for all children, including girls, in the state.
+4. He declared Sanskrit as the sole medium of instruction in all primary schools.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because primary schools utilized Urdu, Kashmiri, and Dogri as regional instruction mediums rather than focusing solely on Sanskrit.
+
+76. [1 Mark / -0.25] With reference to **Sheikh Abdullah's detention during the Quit Kashmir movement**, consider the following statements:
+1. He was arrested in May 1946 and tried for treason.
+2. Jawaharlal Nehru was arrested by the J&K State forces near Kohala while coming to defend him.
+3. Jinnah defended Sheikh Abdullah in the court of law.
+4. Sheikh Abdullah was sentenced to three years of imprisonment.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 4 only
+Explanation: Statement 3 is incorrect because Jinnah did not defend Abdullah; rather, Abdullah's defense was spearheaded by Congress-backed lawyers like Asaf Ali and Jawaharlal Nehru's legal cell.
+
+77. [1 Mark / -0.25] Regarding the history of the **Shankaracharya Temple** in Srinagar, consider the following statements:
+1. The temple is located on the Gopadri hill.
+2. The earliest structure of the temple base is credited to King Jalauka, son of Ashoka.
+3. It was renovated by King Lalitaditya of the Karkota dynasty.
+4. It was converted into a mosque during the reign of Sultan Sikandar Butshikan.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the temple was never converted into a mosque, though the structures around it suffered damages during various political transitions.
+
+78. [1 Mark / -0.25] With reference to the **Pari Mahal** monument, consider the following statements:
+1. It is a seven-terraced garden overlooking the Dal Lake.
+2. It was constructed by Dara Shikoh in the mid-17th century.
+3. It functioned primarily as a residential fortress for the Mughal Governors.
+4. It served as a library and astronomical observatory for Dara Shikoh.
+Identify the INCORRECT statement(s):
+(A) 3 only (B) 1 and 4 only
+(C) 2 and 3 only (D) 4 only
+Explanation: Statement 3 is incorrect because Pari Mahal was never a military or residential fortress; it was a peaceful academic retreat designed for spiritual and astrological learning.
+
+79. [1 Mark / -0.25] Regarding the **Hari Parbat Fort (Durrani Fort)** in Srinagar, consider the following statements:
+1. The outer defensive wall of the fort was constructed by Emperor Akbar.
+2. The present fortified structure on top of the hill was built by Afghan Governor Atta Mohammad Khan in 1808.
+3. It was constructed using locally sourced limestone and clay.
+4. It was completely demolished by Maharaja Ranjit Singh to punish the Afghans.
+Identify the CORRECT statements:
+(A) 1 and 2 only (B) 1, 2 and 3 only
+(C) 2, 3 and 4 only (D) All of the above
+Explanation: Statement 4 is incorrect because the fort was not demolished by Ranjit Singh; instead, it was occupied and further fortified by the Sikh governors.
+
+80. [1 Mark / -0.25] With reference to **Verinag Spring**, consider the following statements:
+1. It is historically recognized as the primary source of the river Jhelum (Vitasta).
+2. The octagonal stone basin was built around it by Emperor Jahangir in 1620 AD.
+3. Shah Jahan constructed beautiful canal gardens in front of the spring.
+4. The Nilamata Purana identifies this spring as the abode of the serpent deity Nila.
+Identify the INCORRECT statement(s):
+(A) 1 and 3 only (B) 2 and 4 only
+(C) 1, 2 and 3 only (D) None of the above
+Explanation: All four statements are correct. There is no incorrect statement, highlighting Verinag's immense religious, historical, and geological importance.
+
+81. [1 Mark / -0.25] Match the following historical dynasties of ancient Kashmir with their respective founders:
+List I (Dynasty) List II (Founder)
+A. Karkota Dynasty I. Avantivarman
+B. Utpala Dynasty II. Durlabhvardhana
+C. Yashaskara Dynasty III. Sangramaraja
+D. First Lohara Dynasty IV. Yasaskara
+Select the correct matching sequence:
+(A) A-I, B-II, C-IV, D-III (B) A-II, B-I, C-IV, D-III
+(C) A-II, B-I, C-III, D-IV (D) A-IV, B-III, C-II, D-I
+Explanation: A matches II: Durlabhvardhana founded Karkota in 625 AD.
+B matches I: Avantivarman founded Utpala in 855 AD.
+C matches IV: Yasaskara was elected king by Brahmins in 939 AD.
+D matches III: Sangramaraja founded Lohara in 1003 AD.
+
+82. [1 Mark / -0.25] Match the following medieval rulers of Kashmir with their historical epithets or titles:
+List I (Ruler) List II (Epithet/Title)
+A. Zain-ul-Abidin I. Budshah
+B. Sultan Sikandar II. Butshikan
+C. Rinchana III. Sultan Sadr-ud-din
+D. Lalitaditya IV. Samudragupta of Kashmir
+Select the correct matching sequence:
+(A) A-I, B-II, C-III, D-IV (B) A-II, B-I, C-IV, D-III
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Zain-ul-Abidin is Budshah.
+B matches II: Sikandar is Butshikan.
+C matches III: Rinchana became Sadr-ud-din after converting to Islam.
+D matches IV: Lalitaditya is referred to as 'Samudragupta of Kashmir' by historians like Stein.
+
+83. [1 Mark / -0.25] Match the following Kashmiri historical chronicles with their respective authors:
+List I (Chronicle) List II (Author)
+A. Rajatarangini I. Jonaraja
+B. Dvitiya Rajatarangini II. Srivara
+C. Tritiya Rajatarangini III. Kalhana
+D. Chaturtha RajataranginiIV. Suka
+Select the correct matching sequence:
+(A) A-I, B-II, C-III, D-IV (B) A-II, B-I, C-IV, D-III
+(C) A-III, B-I, C-II, D-IV (D) A-IV, B-III, C-II, D-I
+Explanation: A matches III: Kalhana wrote the original Rajatarangini.
+B matches I: Jonaraja wrote the second part.
+C matches II: Srivara authored the third part (Zaina Rajatarangini).
+D matches IV: Suka wrote the final fourth segment.
+
+84. [1 Mark / -0.25] Match the following critical treaties and agreements with the year they were enacted:
+List I (Agreement) List II (Year)
+A. Treaty of Lahore I. 1846 (9th March)
+B. Treaty of Amritsar II. 1846 (16th March)
+C. Gilgit Lease AgreementIII. 1935
+D. Delhi Agreement IV. 1952
+Select the correct matching sequence:
+(A) A-II, B-I, C-III, D-IV (B) A-I, B-II, C-IV, D-III
+(C) A-III, B-I, C-IV, D-II (D) A-I, B-II, C-III, D-IV
+Explanation: A matches I: Treaty of Lahore was on 9th March 1846.
+B matches II: Treaty of Amritsar was on 16th March 1846.
+C matches III: Gilgit Lease was signed in 1935.
+D matches IV: Delhi Agreement was signed in 1952.
+
+85. [1 Mark / -0.25] Match the following Mughal Gardens in Kashmir with the rulers who commissioned them:
+List I (Garden) List II (Builder)
+A. Shalimar Bagh I. Emperor Jahangir
+B. Nishat Bagh II. Asif Khan
+C. Chashma ShahiIII. Emperor Shah Jahan
+D. Pari Mahal IV. Dara Shikoh
+Select the correct matching sequence:
+(A) A-II, B-I, C-III, D-IV (B) A-I, B-II, C-III, D-IV
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Shalimar built by Jahangir.
+B matches II: Nishat built by Asif Khan (Jahangir's brother-in-law).
+C matches III: Chashma Shahi built by Shah Jahan.
+D matches IV: Pari Mahal built by Dara Shikoh.
+
+86. [1 Mark / -0.25] Match the following Dogra rulers of Jammu and Kashmir with the most prominent event of their reign:
+List I (Dogra Ruler) List II (Major Event/Reform)
+A. Maharaja Gulab Singh I. Treaty of Amritsar & Foundation of state
+B. Maharaja Ranbir SinghII. Development of Legal Codes (Ranbir Penal Code)
+C. Maharaja Pratap Singh III. Completion of Jhelum Valley Road
+D. Maharaja Hari Singh IV. Signing the Instrument of Accession
+Select the correct matching sequence:
+(A) A-I, B-II, C-III, D-IV (B) A-II, B-I, C-III, D-IV
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Gulab Singh established the state in 1846.
+B matches II: Ranbir Singh codified laws in the 1880s.
+C matches III: Pratap Singh built major cart roads.
+D matches IV: Hari Singh acceded to India in 1947.
+
+87. [1 Mark / -0.25] Match the following historic foreign travelers with the ruler/dynasty reigning in Kashmir during their visit:
+List I (Traveler) List II (Ruler/Dynasty)
+A. Xuanzang (Hieun Tsang)I. Durlabhvardhana (Karkota)
+B. Francois Bernier II. Aurangzeb (Mughal)
+C. Al-Biruni III. Sangramaraja (Lohara Era)
+D. Sir Walter Lawrence IV. Maharaja Pratap Singh (Dogra)
+Select the correct matching sequence:
+(A) A-II, B-I, C-III, D-IV (B) A-I, B-II, C-IV, D-III
+(C) A-I, B-II, C-III, D-IV (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Xuanzang visited Durlabhvardhana.
+B matches II: Bernier came with Aurangzeb in 1664.
+C matches III: Al-Biruni studied Kashmir from the border during Sangramaraja's reign.
+D matches IV: Walter Lawrence worked under Pratap Singh.
+
+88. [1 Mark / -0.25] Match the following ancient/medieval Kashmiri places with their contemporary modern names:
+List I (Historical Name)List II (Modern Name)
+A. Varahamula I. Baramulla
+B. Anantnayag II. Anantnag
+C. Suyyapura III. Sopore
+D. Srinagari (original site) IV. Pandrethan
+Select the correct matching sequence:
+(A) A-I, B-II, C-IV, D-III (B) A-II, B-I, C-III, D-IV
+(C) A-I, B-III, C-II, D-IV (D) A-I, B-II, C-III, D-IV
+Explanation: A matches I: Varahamula means boar's tooth, modern Baramulla.
+B matches II: Anantnayag is modern Anantnag.
+C matches III: Suyyapura was founded by engineer Suyya, modern Sopore.
+D matches IV: Ancient Srinagari is modern Pandrethan.
+
+89. [1 Mark / -0.25] Match the following physical water bodies of Jammu and Kashmir with their classical/Sanskrit names:
+List I (River/Lake)List II (Classical/Sanskrit Name)
+A. Jhelum I. Vitasta
+B. Chenab II. Asikni / Chandrabhaga
+C. Ravi III. Parushni / Iravati
+D. Wular Lake IV. Mahapadmasar
+Select the correct matching sequence:
+(A) A-II, B-I, C-III, D-IV (B) A-I, B-II, C-III, D-IV
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Jhelum is Vitasta.
+B matches II: Chenab is Asikni/Chandrabhaga.
+C matches III: Ravi is Parushni/Iravati.
+D matches IV: Wular Lake is Mahapadmasar in old texts.
+
+90. [1 Mark / -0.25] Match the following 20th-century socio-political organizations of Kashmir with their primary founders:
+List I (Organization) List II (Founder)
+A. Reading Room Party I. Sheikh Abdullah & colleagues
+B. J&K Muslim Conference (1932)II. Sheikh Abdullah & Chaudhry Ghulam Abbas
+C. Anjuman-e-Nusrat-ul-Islam III. Mirwaiz Rasool Shah
+D. Dogra Sadar Sabha (1904) IV. Lala Hans Raj Mahajan
+Select the correct matching sequence:
+(A) A-I, B-II, C-III, D-IV (B) A-II, B-I, C-III, D-IV
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Reading Room Party started with Sheikh Abdullah.
+B matches II: Muslim Conference founded by Abdullah and Abbas.
+C matches III: Nusrat-ul-Islam initiated by Mirwaiz Rasool Shah.
+D matches IV: Dogra Sadar Sabha established by Lala Hans Raj.
+
+91. [1 Mark / -0.25] Match the following historical developments of the critical year 1947 with their exact months:
+List I (Event) List II (Month in 1947)
+A. Return of Gilgit to Maharaja's control I. August
+B. Tribal invasion (Operation Gulmarg) II. October
+C. Signing of the Instrument of AccessionIII. October (26th)
+D. Arrival of Indian troops in Srinagar IV. October (27th)
+Select the correct matching sequence:
+(A) A-I, B-II, C-IV, D-III (B) A-II, B-I, C-III, D-IV
+(C) A-I, B-II, C-III, D-IV (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Gilgit returned in August 1947.
+B matches II: Tribal invasion started around 22nd October.
+C matches III: Instrument signed on 26th October.
+D matches IV: Indian troops landed on 27th October.
+
+92. [1 Mark / -0.25] Match the following spiritual figures of Kashmir with their theological identity or orders:
+List I (Spiritual Figure) List II (Order/Identity)
+A. Lal Ded (Lalleshwari) I. Kashmir Shaivite Mystic Poetess
+B. Nund Rishi II. Founder of Sufi Rishi Order
+C. Bulbul Shah III. Suhrawardi Sufi Saint
+D. Mir Sayyid Ali HamadaniIV. Kubrawiya Sufi Leader
+Select the correct matching sequence:
+(A) A-II, B-I, C-III, D-IV (B) A-I, B-II, C-IV, D-III
+(C) A-I, B-III, C-II, D-IV (D) A-I, B-II, C-III, D-IV
+Explanation: A matches I: Lal Ded represents Shaiva mysticism.
+B matches II: Nund Rishi represents the indigenous Rishi order.
+C matches III: Bulbul Shah was Suhrawardi.
+D matches IV: Hamadani spearheaded the Kubrawiya Sufi movement.
+
+93. [1 Mark / -0.25] Match the following ancient towns of Kashmir with the historical rulers who founded them:
+List I (Town) List II (Founder Ruler)
+A. Parihaspora I. Lalitaditya Muktapida
+B. Avantipora II. Avantivarman
+C. Kanishkapur (Kanispora)III. Kanishka
+D. Srinagari (original site) IV. Ashoka
+Select the correct matching sequence:
+(A) A-II, B-I, C-III, D-IV (B) A-I, B-II, C-III, D-IV
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Parihaspora founded by Lalitaditya.
+B matches II: Avantipora founded by Avantivarman.
+C matches III: Kanishkapur founded by Kanishka.
+D matches IV: Srinagari founded by Ashoka.
+
+94. [1 Mark / -0.25] Match the following defense/conquest campaigns with the military leaders who headed them:
+List I (Expedition) List II (Military Commander)
+A. Ladakh Annexation (1834) I. Wazir Zorawar Singh
+B. Battle of Shopian (1819) II. Misr Diwan Chand
+C. Defence of Srinagar (1947) III. Brigadier Rajinder Singh
+D. Mughal Invasion of Kashmir (1586)IV. Qasim Khan
+Select the correct matching sequence:
+(A) A-I, B-II, C-III, D-IV (B) A-II, B-I, C-III, D-IV
+(C) A-I, B-II, C-IV, D-III (D) A-IV, B-III, C-II, D-I
+Explanation: A matches I: Zorawar Singh conquered Ladakh.
+B matches II: Misr Diwan Chand led the Sikh forces in 1819.
+C matches III: Brigadier Rajinder Singh defended Uri/Srinagar in 1947.
+D matches IV: Qasim Khan led the Mughal campaign.
+    </script>
+
+    <script>
+        // Formats text properly for HTML displaying (handles basic markdown like bold text)
+        function formatText(text) {
+            return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        // Clean out any PDF app header/footer text artifacts that got copy-pasted
+        function sanitizeExplanation(text) {
+            let clean = text.replace(/120 Q · 120 Marks[\s\S]*/g, '').trim();
+            clean = clean.replace(/📱 Chinar Classes App DOWNLOAD[\s\S]*/g, '').trim();
+            clean = clean.replace(/\d{2}\/\d{2}\/\d{4}, \d{2}:\d{2}[\s\S]*/g, '').trim();
+            return clean;
+        }
+
+        // The hardcoded correct answers index (0=A, 1=B, 2=C, 3=D) generated exactly from the text rules.
+        const correctAnswers = [
+            1, 2, 0, 3, 1, 0, 2, 3, 1, 0, 2, 3, 1, 0, 2, 3, 1, 0, 2, 3, 
+            1, 0, 1, 3, 1, 0, 1, 3, 1, 0, 0, 2, 1, 0, 2, 3, 1, 0, 2, 3, 
+            1, 0, 1, 3, 1, 0, 2, 3, 1, 0, 2, 3, 1, 0, 1, 3, 0, 0, 1, 3, 
+            1, 0, 1, 3, 1, 0, 1, 2, 1, 0, 1, 3, 1, 0, 1, 0, 1, 0, 1, 3, 
+            1, 0, 2, 3, 1, 0, 2, 3, 1, 0, 2, 3, 1, 0
+        ];
+
+        function parseAndRenderQuiz() {
+            const rawText = document.getElementById('quizData').textContent;
+            
+            // Split by questions starting with "number. [1 Mark"
+            const blocks = rawText.split(/(?=\d+\.\s+\[1 Mark \/ -0\.25\])/g);
+            const container = document.getElementById('quiz-container');
+            
+            let loadedCount = 0;
+
+            blocks.forEach((block, index) => {
+                if (!block.trim()) return;
+
+                // Regex captures: Question block, Options A, B, C, D, and Explanation
+                const qMatch = block.match(/(\d+\.\s+\[.*?\]\s+[\s\S]*?)(?=\(A\))/);
+                const optA = block.match(/\(A\)\s*([\s\S]*?)(?=\(B\))/);
+                const optB = block.match(/\(B\)\s*([\s\S]*?)(?=\(C\))/);
+                const optC = block.match(/\(C\)\s*([\s\S]*?)(?=\(D\))/);
+                const optD = block.match(/\(D\)\s*([\s\S]*?)(?=Explanation:)/);
+                const expMatch = block.match(/Explanation:\s*([\s\S]*)/);
+
+                if (qMatch && optA && optB && optC && optD && expMatch) {
+                    const qText = qMatch[1].trim();
+                    const options = [optA[1].trim(), optB[1].trim(), optC[1].trim(), optD[1].trim()];
+                    const explanation = sanitizeExplanation(expMatch[1]);
+                    const correctIndex = correctAnswers[loadedCount] || 0; 
+                    
+                    loadedCount++;
+
+                    // Create UI
+                    const card = document.createElement('div');
+                    card.className = 'question-card';
+
+                    const questionTitle = document.createElement('div');
+                    questionTitle.className = 'question-text';
+                    questionTitle.innerHTML = formatText(qText);
+                    card.appendChild(questionTitle);
+
+                    const optionsContainer = document.createElement('div');
+                    optionsContainer.className = 'options-container';
+
+                    const labels = ['A', 'B', 'C', 'D'];
+
+                    options.forEach((optText, optIndex) => {
+                        const optDiv = document.createElement('div');
+                        optDiv.className = 'option';
+                        optDiv.innerText = `(${labels[optIndex]}) ${optText}`;
+
+                        // On-Click Interactive logic
+                        optDiv.onclick = () => {
+                            Array.from(optionsContainer.children).forEach(child => child.classList.add('disabled'));
+
+                            if (optIndex === correctIndex) {
+                                optDiv.classList.add('correct');
+                            } else {
+                                optDiv.classList.add('wrong');
+                                optionsContainer.children[correctIndex].classList.add('correct');
+                            }
+
+                            expDiv.classList.add('show');
+                        };
+                        optionsContainer.appendChild(optDiv);
+                    });
+
+                    card.appendChild(optionsContainer);
+
+                    const expDiv = document.createElement('div');
+                    expDiv.className = 'explanation';
+                    expDiv.innerHTML = `<strong>Explanation:</strong><br>${formatText(explanation)}`;
+                    card.appendChild(expDiv);
+
+                    container.appendChild(card);
+                }
+            });
+
+            document.getElementById('status').innerText = `Successfully loaded ${loadedCount} questions. Click an option to see the result.`;
+        }
+
+        // Initialize script when DOM is ready
+        window.onload = parseAndRenderQuiz;
+    </script>
+</body>
+</html>
